@@ -1,381 +1,147 @@
-# 📊 AtliQ Hardware SQL Business Analysis
+<div align="center">
 
-<p align="center">
+<sub>ANALYTICS PORTFOLIO / SQL BUSINESS INTELLIGENCE</sub>
 
-![MySQL](https://img.shields.io/badge/MySQL-Database-blue?style=for-the-badge&logo=mysql)
-![SQL](https://img.shields.io/badge/SQL-Business%20Analytics-success?style=for-the-badge)
-![GitHub](https://img.shields.io/badge/GitHub-Portfolio-black?style=for-the-badge&logo=github)
-![Status](https://img.shields.io/badge/Status-Completed-brightgreen?style=for-the-badge)
+# AtliQ Hardware | SQL Business Analysis
 
-</p>
+**From transactional sales records to reusable business intelligence.**
 
-> **Business-focused SQL analytics project that transforms raw sales data into actionable business insights using MySQL.**
+MySQL 8+ · CTEs · Window Functions · Views · Stored Procedures
 
----
+[**Explore 15 reports**](#04--report-library) · [**Data lineage**](#03--analytical-architecture) · [**SQL review**](docs/sql-review.md) · [**Portfolio**](https://arpan-data.github.io/)
 
-# 📑 Table of Contents
+![Executive SQL case study summary derived from saved query results](assets/01-executive-summary.svg)
 
-- [Project Overview](#-project-overview)
-- [Business Problem](#-business-problem)
-- [Project Objectives](#-project-objectives)
-- [Dataset Information](#-dataset-information)
-- [Database Tables](#-database-tables)
-- [Tools & Technologies](#-tools--technologies)
-- [SQL Skills Demonstrated](#-sql-skills-demonstrated)
-- [Business Reports](#-business-reports)
-- [SQL Features](#-sql-features)
-- [Project Structure](#-project-structure)
-- [Business Value](#-business-value)
-- [Key Business Insights](#-key-business-insights)
-- [Business Recommendations](#-business-recommendations)
-- [Learning Outcomes](#-learning-outcomes)
-- [About Me](#-about-me)
+<sub>FY2020–FY2021 / 15 BUSINESS REPORTS / 3 REUSABLE SALES VIEWS</sub>
+
+</div>
 
 ---
 
-# 📌 Project Overview
+## 01 / Executive brief
 
-The **AtliQ Hardware SQL Business Analysis** project demonstrates how SQL can be used to solve real-world business problems through data-driven analysis.
+**Business question:** Which markets, customers and products drive revenue, and where should management focus its commercial analysis?
 
-Using the AtliQ Hardware sales database, this project analyzes customers, products, markets, sales performance, profitability, and business growth through professionally documented SQL reports.
+This Codebasics-guided case study uses MySQL to transform sales, pricing and discount records into reusable reporting views, then applies SQL analytics to revenue rankings, customer contribution, growth, concentration and estimated product profitability.
 
-Every report is designed around an actual business requirement rather than simply demonstrating SQL syntax, making the project representative of tasks performed by Data Analysts in real organizations.
+| FY2021 net sales | Leading market | Leading customer | Top 3 customer share |
+| :---: | :---: | :---: | :---: |
+| **823.85M** | **India · 210.67M** | **Amazon · 109.03M** | **31.47%** |
 
----
+*Figures are from saved FY2021 query outputs; M = million in source monetary units. The SQL and Excel case studies have different reported totals and should not be treated as interchangeable. The cover is a portfolio summary graphic, not a MySQL screenshot.*
 
-# 🎯 Business Problem
+## 02 / Decision brief
 
-Business leaders require accurate and timely information to make strategic decisions.
+| Business signal | Evidence | Proposed action |
+| :--- | :--- | :--- |
+| **Market leadership** | India generated 210.67M, up 145.94M (+225.46%) vs FY2020; USA added 85.70M. | Investigate the customer and product drivers of absolute growth. |
+| **Customer dependency** | Amazon accounts for 13.23% of revenue; top three customers account for 31.47%. | Monitor key-account retention and concentration risk. |
+| **Pareto concentration** | 32 of 74 customer names contribute 79.43%; 33 reach 80.29%. | Prioritize account coverage using a clearly defined cumulative threshold. |
+| **Product economics** | AQ BZ Allin1 leads the saved product profitability report with 33.75M sales and 13.18M estimated profit after manufacturing cost. | Evaluate pricing and full costs before making profitability decisions. |
+| **Growth exceptions** | Brazil declined 4.76%; Austria grew 2,753.85% from a small 0.13M base. | Compare absolute changes alongside percentage growth. |
 
-Raw transactional data alone cannot answer important business questions such as:
+These are historical analytical findings and proposed actions, not measured business outcomes.
 
-- Which customers generate the highest revenue?
-- Which markets are growing the fastest?
-- Which products are becoming less profitable?
-- Which customers should receive priority attention?
-- How has business performance changed year over year?
-- Which products contribute the highest margins?
-- What are the monthly sales trends?
+<details>
+<summary><b>Explore analytical evidence — sales trend and Pareto concentration</b></summary>
 
-This project answers these questions using SQL-based business reports and KPI analysis.
+![Monthly sales and Pareto visualization from saved SQL CSV outputs](assets/03-query-evidence.svg)
 
----
+The monthly output is displayed in the original January–December order. Fiscal chronology requires validation before interpreting month-over-month changes.
 
-# 🎯 Project Objectives
+</details>
 
-The primary objectives of this project are to:
+## 03 / Analytical architecture
 
-- Analyze monthly and yearly sales performance
-- Evaluate customer revenue contribution
-- Identify top-performing products and markets
-- Measure year-over-year business growth
-- Perform profitability analysis
-- Apply Pareto (80/20) analysis
-- Segment customers using the ABC classification model
-- Demonstrate advanced SQL techniques used in business analytics
+![Logical SQL data lineage showing source joins, reusable views and downstream reporting](assets/02-sql-lineage.svg)
 
----
+The diagram is a logical join map inferred from the scripts, not an independently verified physical database schema.
 
-# 🗂 Dataset Information
+| Layer | Implementation |
+| :--- | :--- |
+| Sales facts | Monthly quantities by date, customer and product |
+| Dimensions | Customer, product and date attributes |
+| Pricing and deductions | Gross price, pre-invoice and post-invoice deduction facts |
+| Reusable views | `sales_preinv_discount` → `sales_postinv_discount` → `net_sales` |
+| Product economics | Manufacturing cost joined by product and cost year |
+| Business reporting | Aggregations, ranking, growth, segmentation and parameterized procedures |
 
-**Dataset Name**
+### SQL in practice
 
-AtliQ Hardware Sales Database
+The following excerpt from [Report 09](01_SQL_Business_Reports/09_Top_3_Products_By_Division/query.sql.sql) demonstrates ranking products independently within each division after aggregation:
 
-**Source**
-
-Codebasics SQL Bootcamp
-
-**Database**
-
-MySQL
-
-**Fiscal Years Covered**
-
-- FY2020
-- FY2021
-
-The dataset simulates a real consumer electronics company and contains transactional sales, pricing, manufacturing cost, and customer information used for business analysis.
-
----
-
-# 🗃 Database Tables
-
-## Dimension Tables
-
-| Table |
-|--------|
-| dim_customer |
-| dim_product |
-| dim_date |
-
-## Fact Tables
-
-| Table |
-|--------|
-| fact_sales_monthly |
-| fact_gross_price |
-| fact_manufacturing_cost |
-| fact_pre_invoice_deductions |
-| fact_post_invoice_deductions |
-| fact_freight_cost |
-
----
-
-# 🛠 Tools & Technologies
-
-- MySQL
-- MySQL Workbench
-- SQL
-- Git
-- GitHub
-
-
-# 💻 SQL Skills Demonstrated
-
-This project demonstrates practical SQL skills commonly required for Data Analyst roles.
-
-| Category | Skills |
-|----------|---------|
-| Database Querying | SELECT, WHERE, ORDER BY, LIMIT |
-| Data Aggregation | SUM(), AVG(), COUNT(), MAX(), MIN() |
-| Data Filtering | WHERE, HAVING |
-| Data Joining | INNER JOIN |
-| Grouping | GROUP BY |
-| Conditional Logic | CASE WHEN |
-| Window Functions | SUM() OVER(), LAG(), DENSE_RANK() |
-| Common Table Expressions | WITH (CTEs) |
-| Business KPIs | Growth %, Contribution %, Gross Margin |
-| User Defined Functions | GET_FISCAL_YEAR() |
-| Stored Procedures | Parameterized Reports |
-| Views | Reusable Business Views |
-| Data Transformation | Calculated Columns |
-| Business Reporting | Executive-Level Reports |
-
----
-
-# 📈 Business Reports
-
-The project contains **15 business-oriented SQL reports** designed to answer real-world business questions.
-
-| No. | Business Report | Business Focus |
-|----:|-----------------|----------------|
-| 01 | Croma Monthly Product Gross Sales Report | Product Performance |
-| 02 | Croma Monthly Total Gross Sales Report | Monthly Sales Performance |
-| 03 | Market Badge Report | Market Classification |
-| 04 | Croma Pre-Invoice Discount Report | Pricing Analysis |
-| 05 | Top Markets, Customers & Products by Net Sales | Sales Performance |
-| 06 | Customer Net Sales Contribution | Customer Revenue Analysis |
-| 07 | Customer Net Sales Contribution by Region | Regional Sales Analysis |
-| 08 | Customer Net Sales Contribution by Market | Market Performance |
-| 09 | Top 3 Products by Division | Product Ranking |
-| 10 | Market Growth Analysis | Year-over-Year Growth |
-| 11 | Product Growth Analysis | Product Growth |
-| 12 | Pareto Customer Revenue Analysis | 80/20 Rule |
-| 13 | Product Profitability & Manufacturing Margin Analysis | Profitability Analysis |
-| 14 | Monthly Sales Trend Analysis | Time Series Analysis |
-| 15 | ABC Customer Segmentation Report | Customer Segmentation |
-
-Each report includes:
-
-- Business Requirement
-- Business Goal
-- Business Metrics
-- SQL Query
-- Output (CSV)
-- Output Screenshot
-
----
-
-# ⚙ SQL Features
-
-Besides business reports, this repository also demonstrates advanced SQL development concepts.
-
-### User Defined Functions (UDF)
-
-- GET_FISCAL_YEAR()
-
----
-
-### SQL Views
-
-- Net Sales View
-- Additional reusable business views
-
----
-
-### Stored Procedures
-
-- Monthly Gross Sales Report
-- Top N Market Analysis
-- Top N Customer Analysis
-- Top N Product Analysis
-- Market Badge Procedure
-
----
-
-### Advanced SQL Concepts
-
-- Common Table Expressions (CTEs)
-- Window Functions
-- DENSE_RANK()
-- LAG()
-- SUM() OVER()
-- Running Totals
-- Conditional Aggregation
-- CASE Statements
-- KPI Calculations
-- Business Classification
-- Ranking Analysis
-- Growth Analysis
-- Contribution Analysis
-
----
-
-# ⭐ Project Highlights
-
-✔ 15 Business Reports
-
-✔ Business-Oriented SQL Development
-
-✔ Real-world Business Scenarios
-
-✔ Advanced SQL Concepts
-
-✔ Professional Documentation
-
-✔ Executive Reporting
-
-✔ GitHub Portfolio Ready
-
-✔ Recruiter Friendly
-
-
-# 📁 Project Structure
-
-```
-atliq-hardware-sql-business-analysis
-│
-├── README.md
-│
-├── 01_SQL_Business_Reports
-│   ├── 01_Croma_Monthly_Product_Gross_Sales
-│   ├── 02_Croma_Monthly_Total_Gross_Sales
-│   ├── 03_Market_Badge_Report
-│   ├── 04_Croma_Pre_Invoice_Discount_Report
-│   ├── 05_Top_Markets_Customers_Products_By_Net_Sales
-│   ├── 06_Customer_Net_Sales_Contribution
-│   ├── 07_Customer_Net_Sales_Contribution_By_Region
-│   ├── 08_Customer_Net_Sales_Contribution_By_Market
-│   ├── 09_Top_3_Products_By_Division
-│   ├── 10_Market_Growth_Analysis
-│   ├── 11_Product_Growth_Analysis
-│   ├── 12_Pareto_Customer_Revenue_Analysis
-│   ├── 13_Product_Profitability_Analysis
-│   ├── 14_Monthly_Sales_Trend_Analysis
-│   └── 15_ABC_Customer_Segmentation
-│
-├── 02_SQL_Features
-│   ├── SQL Views
-│   ├── Stored Procedures
-│   ├── User Defined Functions
-│   └── Performance Optimization
-│
-└── Dataset
-    └── dataset_info.md
+```sql
+DENSE_RANK() OVER (
+    PARTITION BY division
+    ORDER BY net_sales_mln DESC
+) AS product_rank
 ```
 
----
+The outer query filters `product_rank <= 3`. Ties can return more than three rows in a division.
 
-# 💼 Business Value
+## 04 / Report library
 
-The reports developed in this project provide actionable insights that support business decision-making across multiple departments.
+Each report links directly to its original SQL and available saved results. The market badge report contains a procedure but no saved CSV.
 
-### Sales Team
+| # | Business report | Analytical focus | Evidence |
+| ---: | :--- | :--- | :--- |
+| 01 | [Croma product gross sales](01_SQL_Business_Reports/01_Croma_Monthly_Product_Gross_Sales/) | Product-level pricing and volume | [SQL](01_SQL_Business_Reports/01_Croma_Monthly_Product_Gross_Sales/query.sql.sql) · [CSV](01_SQL_Business_Reports/01_Croma_Monthly_Product_Gross_Sales/output.csv.csv) |
+| 02 | [Croma monthly gross sales](01_SQL_Business_Reports/02_Croma_Monthly_Total_Gross_Sales/) | Monthly sales aggregation | [SQL](01_SQL_Business_Reports/02_Croma_Monthly_Total_Gross_Sales/query.sql.sql) · [CSV](01_SQL_Business_Reports/02_Croma_Monthly_Total_Gross_Sales/output.csv.csv) |
+| 03 | [Market badge](01_SQL_Business_Reports/03_Market_Badge_Report/) | Parameterized volume classification | [SQL](01_SQL_Business_Reports/03_Market_Badge_Report/query.sql.sql) · Procedure |
+| 04 | [Pre-invoice discount](01_SQL_Business_Reports/04_Croma_Pre_Invoice_Discount_Report/) | Discount and gross sales analysis | [SQL](01_SQL_Business_Reports/04_Croma_Pre_Invoice_Discount_Report/query.sql.sql) · [CSV](01_SQL_Business_Reports/04_Croma_Pre_Invoice_Discount_Report/output.csv.csv) |
+| 05 | [Top markets, customers & products](01_SQL_Business_Reports/05_Top_5_Customers_By_Net_Sales/) | Revenue rankings | [SQL](01_SQL_Business_Reports/05_Top_5_Customers_By_Net_Sales/query.sql.sql) · [CSV](01_SQL_Business_Reports/05_Top_5_Customers_By_Net_Sales/top_markets_output.csv.csv) |
+| 06 | [Customer revenue contribution](01_SQL_Business_Reports/06_Customer_Net_Sales_Contribution/) | Overall share of revenue | [SQL](01_SQL_Business_Reports/06_Customer_Net_Sales_Contribution/query.sql.sql) · [CSV](01_SQL_Business_Reports/06_Customer_Net_Sales_Contribution/output.csv.csv) |
+| 07 | [Regional customer contribution](01_SQL_Business_Reports/07_Customer_Net_Sales_Contribution_By_Region/) | Partitioned regional share | [SQL](01_SQL_Business_Reports/07_Customer_Net_Sales_Contribution_By_Region/query.sql.sql) · [CSV](01_SQL_Business_Reports/07_Customer_Net_Sales_Contribution_By_Region/output.csv.csv) |
+| 08 | [Market customer contribution](01_SQL_Business_Reports/08_Customer_Net_Sales_Contribution_By_Market/) | Partitioned market share | [SQL](01_SQL_Business_Reports/08_Customer_Net_Sales_Contribution_By_Market/query.sql.sql) · [CSV](01_SQL_Business_Reports/08_Customer_Net_Sales_Contribution_By_Market/output.csv.csv) |
+| 09 | [Top products by division](01_SQL_Business_Reports/09_Top_3_Products_By_Division/) | DENSE_RANK within division | [SQL](01_SQL_Business_Reports/09_Top_3_Products_By_Division/query.sql.sql) · [CSV](01_SQL_Business_Reports/09_Top_3_Products_By_Division/output.csv.csv) |
+| 10 | [Market growth](01_SQL_Business_Reports/10_Market_Growth_Analysis/) | FY2020–FY2021 growth | [SQL](01_SQL_Business_Reports/10_Market_Growth_Analysis/query.sql.sql) · [CSV](01_SQL_Business_Reports/10_Market_Growth_Analysis/10_Market_Growth_Analysis_Report.csv) |
+| 11 | [Product growth](01_SQL_Business_Reports/11_Product_Growth_Analysis/) | Product-level YoY comparison | [SQL](01_SQL_Business_Reports/11_Product_Growth_Analysis/query.sql.sql) · [CSV](01_SQL_Business_Reports/11_Product_Growth_Analysis/11_Product_Growth_Analysis_Report.csv) |
+| 12 | [Pareto customer analysis](01_SQL_Business_Reports/12_Pareto_Customer_Revenue_Analysis/) | Cumulative revenue share | [SQL](01_SQL_Business_Reports/12_Pareto_Customer_Revenue_Analysis/query.sql.sql) · [CSV](01_SQL_Business_Reports/12_Pareto_Customer_Revenue_Analysis/12_Pareto_Customer_Revenue_Analysis_Report.csv) |
+| 13 | [Monthly sales trends](01_SQL_Business_Reports/13_Monthly_Sales_Trend_Analysis/) | Running total and LAG | [SQL](01_SQL_Business_Reports/13_Monthly_Sales_Trend_Analysis/query.sql.sql) · [CSV](01_SQL_Business_Reports/13_Monthly_Sales_Trend_Analysis/output.csv.csv) |
+| 14 | [ABC segmentation](01_SQL_Business_Reports/14_ABC_Customer_Segmentation/) | Customer-market-region classification | [SQL](01_SQL_Business_Reports/14_ABC_Customer_Segmentation/query.sql.sql) · [CSV](01_SQL_Business_Reports/14_ABC_Customer_Segmentation/output.csv.csv) |
+| 15 | [Product profitability](01_SQL_Business_Reports/15_Product_Profitability_Analysis/) | Estimated manufacturing-cost margin | [SQL](01_SQL_Business_Reports/15_Product_Profitability_Analysis/query.sql.sql) · [CSV](01_SQL_Business_Reports/15_Product_Profitability_Analysis/output.csv.csv) |
 
-- Track monthly sales performance
-- Identify top-performing customers
-- Monitor sales growth trends
-- Improve customer prioritization
+Additional evidence for Report 05: [top customers CSV](01_SQL_Business_Reports/05_Top_5_Customers_By_Net_Sales/top_customer_output.csv.csv) · [top products CSV](01_SQL_Business_Reports/05_Top_5_Customers_By_Net_Sales/top_product_output.csv.csv).
 
----
+## 05 / SQL engineering
 
-### Product Team
+| Feature | Evidence | Purpose |
+| :--- | :--- | :--- |
+| Views | [Sales views](02_SQL_Features/SQL_Feature_02_Views.sql) | Centralize gross sales and deduction logic |
+| Parameterized procedures | [Top markets](02_SQL_Features/get_top_n_market_by_net_sales.sql) · [Top customers](02_SQL_Features/get_top_n_customer_net_sales.sql) · [Top products](02_SQL_Features/get_top_n_product_by_net_sales.sql) | Reusable top-N reporting |
+| Customer sales procedure | [Monthly gross sales](02_SQL_Features/SP_01_Monthly_Gross_Sales_For_Customer.sql) | Report for supplied customer codes |
+| Fiscal-year lookup | [Review notes](docs/sql-review.md) | UDF used in queries; actual function definition needs to be exported |
+| Optimization | [Fiscal-year lookup alternatives](02_SQL_Features/SQL_Feature_01_Performance_Optimization.sql) | Compare repeated UDF calls with date lookup and stored fiscal-year columns |
+| Window functions | [Pareto](01_SQL_Business_Reports/12_Pareto_Customer_Revenue_Analysis/query.sql.sql) · [Monthly trends](01_SQL_Business_Reports/13_Monthly_Sales_Trend_Analysis/query.sql.sql) · [ABC](01_SQL_Business_Reports/14_ABC_Customer_Segmentation/query.sql.sql) | Running totals, LAG and cumulative segmentation |
 
-- Identify best-selling products
-- Measure product growth
-- Analyze product profitability
-- Support product portfolio decisions
+No measured query speedup is claimed; performance examples require execution-plan and timing validation.
 
----
+## 06 / Validation & reproducibility
 
-### Finance Team
+**What was checked:** original SQL logic and selected saved CSV outputs. FY2021 totals reconcile to approximately 823.85M across the monthly, market and customer outputs, with minor differences consistent with rounding.
 
-- Calculate gross sales
-- Evaluate profitability
-- Monitor contribution margins
-- Support financial planning
+**What remains:** actual database execution, join cardinality checks, fiscal-year function export and fiscal month sequencing. The pre-invoice report title also needs scope clarification, and the classification threshold convention is documented.
 
----
+Read the [static SQL review](docs/sql-review.md) for specific findings, suggested corrections and reproducibility prerequisites. Original scripts and saved outputs are preserved.
 
-### Regional & Market Managers
+To reproduce the analysis:
 
-- Compare market performance
-- Measure regional customer contribution
-- Identify high-growth markets
-- Support expansion strategies
+1. Obtain the authorized Codebasics AtliQ database and load it into MySQL 8+.
+2. Verify the fiscal-year function and the fact/dimension columns used by the scripts.
+3. Create the three sales views in dependency order.
+4. Run the selected report query and compare with the saved CSV.
+5. Review the audit notes before interpreting fiscal trends, discount scope or profitability.
 
----
+The repository does not include the raw database. See [dataset information](Dataset/dataset_info.md.md). The visuals above are generated from saved outputs, not newly executed results.
 
-### Executive Leadership
+## 07 / About the project
 
-- Monitor overall business performance
-- Identify revenue concentration
-- Evaluate customer segmentation
-- Support strategic decision-making
+**Arpan Das** · Data Analytics & Business Intelligence
 
----
+A Codebasics-guided AtliQ Hardware learning project with business-oriented SQL reporting and additional analytical reports. It is an educational portfolio case study, not a commercial client engagement.
 
-# 📊 Key Business Insights
-
-This project enables business users to answer questions such as:
-
-- Which products generate the highest revenue?
-- Which customers contribute the largest share of sales?
-- Which markets are growing the fastest?
-- How has revenue changed year-over-year?
-- Which products deliver the highest estimated margins?
-- How concentrated is customer revenue?
-- Which customers should receive priority attention?
-- What are the monthly sales trends?
-- Which divisions perform best?
-- Which markets contribute the highest revenue?
-
----
-
-# 🎯 Business Recommendations
-
-Based on the analyses provided in this project, organizations can:
-
-- Strengthen relationships with high-value customers.
-- Invest more resources in high-growth markets.
-- Optimize pricing strategies using profitability analysis.
-- Improve inventory planning based on sales trends.
-- Focus marketing efforts on high-performing products.
-- Monitor declining products and markets for corrective action.
-- Prioritize A-segment customers through personalized engagement.
-- Use Pareto analysis to improve sales efficiency.
-- Support long-term strategic planning using year-over-year growth analysis.
+[Portfolio ↗](https://arpan-data.github.io/) · [LinkedIn ↗](https://www.linkedin.com/in/arpan-das-785799379/) · [GitHub ↗](https://github.com/arpan-data)
 
 ---
 
-# 📈 Project Impact
-
-This project demonstrates how SQL can be used beyond querying data by transforming raw transactional records into meaningful business intelligence.
-
-The reports are designed to replicate real-world business reporting scenarios commonly performed by Data Analysts, Business Analysts, and BI professionals.
-
-Through advanced SQL techniques and business-oriented problem solving, the project highlights how data can support strategic decisions related to sales, customers, products, markets, profitability, and overall business performance.
-
-
-
+<div align="center"><sub>ARPAN DAS / SQL ANALYTICS PORTFOLIO</sub></div>
