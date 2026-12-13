@@ -113,6 +113,12 @@ Each report links directly to its original SQL and available saved results. The 
 
 Additional evidence for Report 05: [top customers CSV](01_SQL_Business_Reports/05_Top_5_Customers_By_Net_Sales/top_customer_output.csv.csv) · [top products CSV](01_SQL_Business_Reports/05_Top_5_Customers_By_Net_Sales/top_product_output.csv.csv).
 
+### Original MySQL result grid
+
+![Original MySQL Workbench result grid for top three products by division](01_SQL_Business_Reports/09_Top_3_Products_By_Division/output.png.png)
+
+[Original query](01_SQL_Business_Reports/09_Top_3_Products_By_Division/query.sql.sql) · [Saved CSV](01_SQL_Business_Reports/09_Top_3_Products_By_Division/output.csv.csv). This is a saved result, not a fresh execution.
+
 ## 05 / SQL engineering
 
 | Feature | Evidence | Purpose |
