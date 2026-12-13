@@ -28,7 +28,17 @@ This Codebasics-guided case study uses MySQL to transform sales, pricing and dis
 | :---: | :---: | :---: | :---: |
 | **823.85M** | **India · 210.67M** | **Amazon · 109.03M** | **31.47%** |
 
-*Figures are from saved FY2021 query outputs; M = million in source monetary units. The SQL and Excel case studies have different reported totals and should not be treated as interchangeable. The cover is a portfolio summary graphic, not a MySQL screenshot.*
+*Figures are from saved FY2021 query outputs; M = million in source monetary units. The SQL and Excel case studies have different reported totals and should not be treated as interchangeable. The cover visualizes saved SQL results; the original queries and CSVs are the primary evidence.*
+
+### Start here — three representative queries
+
+For a quick technical review, these reports show the progression from aggregation and ranking to cumulative analysis and financial joins. Each includes the original SQL and its saved result.
+
+| Report | SQL technique | Evidence |
+| :--- | :--- | :--- |
+| Top products by division | CTEs, `DENSE_RANK()`, `PARTITION BY` | [Query](01_SQL_Business_Reports/09_Top_3_Products_By_Division/query.sql.sql) · [Results](01_SQL_Business_Reports/09_Top_3_Products_By_Division/output.csv.csv) |
+| Pareto customer analysis | Windowed sums, cumulative share, `CASE` | [Query](01_SQL_Business_Reports/12_Pareto_Customer_Revenue_Analysis/query.sql.sql) · [Results](01_SQL_Business_Reports/12_Pareto_Customer_Revenue_Analysis/12_Pareto_Customer_Revenue_Analysis_Report.csv) |
+| Product profitability | Multi-table joins, aggregation, calculated margins | [Query](01_SQL_Business_Reports/15_Product_Profitability_Analysis/query.sql.sql) · [Results](01_SQL_Business_Reports/15_Product_Profitability_Analysis/output.csv.csv) |
 
 ## 02 / Decision brief
 
@@ -132,7 +142,7 @@ To reproduce the analysis:
 4. Run the selected report query and compare with the saved CSV.
 5. Review the audit notes before interpreting fiscal trends, discount scope or profitability.
 
-The repository does not include the raw database. See [dataset information](Dataset/dataset_info.md.md). The visuals above are generated from saved outputs, not newly executed results.
+The repository does not include the raw database. See [dataset information](Dataset/dataset_info.md.md). The visuals above are generated from saved outputs, not newly executed results. Original screenshots remain in their respective report folders as supplementary evidence.
 
 ## 07 / About the project
 
